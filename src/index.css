@@ -1,0 +1,116 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --v3-bg: #f4f7fb;
+  --v3-surface: #ffffff;
+  --v3-surface-2: #eef2f7;
+  --v3-border: #d5dde7;
+  --v3-text: #0f172a;
+  --v3-muted: #526277;
+  --v3-cyan: #0284c7;
+  --v3-cyan-strong: #0369a1;
+  --v3-orange: #ea580c;
+  --v3-orange-strong: #c2410c;
+  --v3-ok: #15803d;
+  --v3-ok-bg: rgba(21, 128, 61, 0.1);
+  --v3-err: #b91c1c;
+  --v3-err-bg: rgba(185, 28, 28, 0.1);
+  --v3-mark-bg: rgba(2, 132, 199, 0.18);
+  --v3-active-bg: linear-gradient(90deg, rgba(2, 132, 199, 0.12), rgba(234, 88, 12, 0.06));
+  --v3-active-border: rgba(2, 132, 199, 0.35);
+}
+
+html.dark {
+  --v3-bg: #0b0f14;
+  --v3-surface: #121821;
+  --v3-surface-2: #18212e;
+  --v3-border: #243041;
+  --v3-text: #e6edf5;
+  --v3-muted: #8b9bb0;
+  --v3-cyan: #38bdf8;
+  --v3-cyan-strong: #0284c7;
+  --v3-orange: #f97316;
+  --v3-orange-strong: #ea580c;
+  --v3-ok: #4ade80;
+  --v3-ok-bg: rgba(34, 197, 94, 0.12);
+  --v3-err: #f87171;
+  --v3-err-bg: rgba(239, 68, 68, 0.12);
+  --v3-mark-bg: rgba(56, 189, 248, 0.28);
+  --v3-active-bg: linear-gradient(90deg, rgba(56, 189, 248, 0.14), rgba(249, 115, 22, 0.08));
+  --v3-active-border: rgba(56, 189, 248, 0.35);
+}
+
+@layer base {
+  html,
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--v3-bg);
+    color: var(--v3-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html.dark body {
+    letter-spacing: 0.005em;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--v3-cyan);
+    outline-offset: 2px;
+  }
+}
+
+.v3-hero-glow {
+  background-image:
+    radial-gradient(circle at top right, rgba(249, 115, 22, 0.14), transparent 46%),
+    radial-gradient(circle at bottom left, rgba(56, 189, 248, 0.14), transparent 46%);
+}
+
+html:not(.dark) .v3-hero-glow {
+  background-image:
+    radial-gradient(circle at top right, rgba(234, 88, 12, 0.08), transparent 46%),
+    radial-gradient(circle at bottom left, rgba(2, 132, 199, 0.08), transparent 46%);
+}
+
+.v3-brand-gradient {
+  background: linear-gradient(90deg, var(--v3-cyan), var(--v3-orange));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.v3-nav-active {
+  background: var(--v3-active-bg);
+  border-color: var(--v3-active-border);
+  color: var(--v3-text);
+}
+
+.v3-mark {
+  background-color: var(--v3-mark-bg);
+  color: var(--v3-text);
+  border-bottom: 2px solid var(--v3-orange);
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

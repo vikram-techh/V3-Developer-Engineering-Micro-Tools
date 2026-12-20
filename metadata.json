@@ -1,0 +1,6 @@
+{
+  "name": "V3 — Developer & Engineering Micro-Tools",
+  "description": "Zero-latency, client-side engineering workbench featuring JSON Formatter, Regex Tester, Unit Converter, Base & Bitwise 32-bit Register, and Matrix Solver.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
